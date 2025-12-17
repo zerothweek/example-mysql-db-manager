@@ -1,0 +1,23 @@
+services:
+  app:
+  
+    # DEFINE the exact image to look for:
+    image: example-mysql-db-manager:v0.0.1
+    
+    container_name: example-mysql-db-manager
+  
+    # RUNTIME CONFIGURATION
+    # Since we removed 'sleep infinity' from the Dockerfile, we need it here
+    # to keep the container alive for development.
+    command: sleep infinity
+    
+    # mounting
+    volumes:
+      # Mount code live so you can edit without rebuilding
+      - ./src:/app/src
+      - ./pyproject.toml:/app/pyproject.toml
+      - ./uv.lock:/app/uv.lock
+
+    environment:
+      - VIRTUAL_ENV=/opt/venv
+    

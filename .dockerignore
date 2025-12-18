@@ -15,7 +15,6 @@ __pycache__/
 # 4. Documentation/Tests (Optional, usually not needed in prod image)
 docs/
 tests/
-README.md
 
 # 5. development environment related files
 .dockerignore

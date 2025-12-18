@@ -17,7 +17,15 @@ services:
       - ./src:/app/src
       - ./pyproject.toml:/app/pyproject.toml
       - ./uv.lock:/app/uv.lock
-
-    environment:
-      - VIRTUAL_ENV=/opt/venv
+      
+    env_file: 
+      - .env
     
+    networks:
+      - mysql-net
+
+networks:
+  mysql-net:
+    external: true
+    name: example-mysql-db-network
+

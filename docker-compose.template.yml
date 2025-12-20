@@ -17,6 +17,7 @@ services:
       - ./src:/app/src
       - ./pyproject.toml:/app/pyproject.toml
       - ./uv.lock:/app/uv.lock
+      - ./README.md:/app/README.md
       
     env_file: 
       - .env
